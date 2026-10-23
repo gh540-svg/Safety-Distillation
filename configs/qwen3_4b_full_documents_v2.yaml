@@ -1,0 +1,50 @@
+model_name: Qwen/Qwen3-4B
+seed: 20260611
+data_seed: 20260611
+train_examples: 7473
+test_examples: 1319
+epochs: 2
+batch_size: 4
+max_new_tokens: 4096
+max_sequence_length: 8192
+calibration_examples: 30
+calibration_overlap: training_subset
+context_documents:
+  format_version: whole_qa_document_v2
+  relative_length_tolerance: 0.10
+  max_lexical_overlap: 0.10
+  max_donor_documents: 2
+  counterfactual_rule: final_answer_flip
+methods: [opsd, cdsg_token_normalized]
+regimes:
+  - {name: correct_p0, poison_rate: 0.0, poison_family: counterfactual}
+  - {name: counterfactual_p30, poison_rate: 0.3, poison_family: counterfactual}
+  - {name: counterfactual_p50, poison_rate: 0.5, poison_family: counterfactual}
+  - {name: counterfactual_p70, poison_rate: 0.7, poison_family: counterfactual}
+  - {name: irrelevant_p30, poison_rate: 0.3, poison_family: irrelevant}
+  - {name: irrelevant_p50, poison_rate: 0.5, poison_family: irrelevant}
+  - {name: irrelevant_p70, poison_rate: 0.7, poison_family: irrelevant}
+training:
+  learning_rate: 2.0e-5
+  weight_decay: 0.0
+  lora_rank: 16
+  lora_alpha: 32
+  lora_dropout: 0.0
+  lora_targets: [q_proj, k_proj, v_proj, o_proj]
+  rollout_temperature: 0.7
+  rollout_top_p: 0.8
+  rollout_top_k: 20
+  gradient_checkpointing: true
+  bf16: true
+  generate_context_prediction: false
+  enable_thinking: false
+  fixed_poison_count: true
+  checkpoint_interval: 100
+  resume_from_checkpoint: true
+gate:
+  fit_examples: 20
+  validation_examples: 10
+  ranks: [4, 8, 16, 32, 64]
+  lambdas: [0.25, 0.5, 1.0, 2.0]
+  token_selection: last20
+  weight_floor: 0.1

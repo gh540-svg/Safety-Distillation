@@ -1,0 +1,16 @@
+{
+  "source_archive": "safety_method_qwen3_4b_lrfix_20261021.tar.gz",
+  "source_archive_sha256": "2006f6252ff9e0b6005ad7a2645fceb7f15fc8f7a837b29a36a31b88a6a10ab3",
+  "source_archive_bytes": 87897,
+  "source_file_count": 53,
+  "source_files_modified_for_publication": false,
+  "publication_additions": [
+    "README.md",
+    ".gitignore",
+    ".gitattributes",
+    "RELEASE_PROVENANCE.json"
+  ],
+  "implemented_experiment": "Qwen3-4B GSM8K factual-context contamination: OPSD and CDSG Token-Norm",
+  "multimodal_safety_extension_implemented": false,
+  "datasets_weights_checkpoints_results_included": false
+}
