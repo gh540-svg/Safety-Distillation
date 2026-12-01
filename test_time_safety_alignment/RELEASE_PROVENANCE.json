@@ -1,0 +1,25 @@
+{
+  "release_date": "2026-12-01",
+  "package": "judge-guided-test-time-safety",
+  "source_directory": "test_time_safety_alignment",
+  "included": [
+    "configs",
+    "docs",
+    "scripts",
+    "src",
+    "tests",
+    "README.md",
+    "JUDGE_RUBRIC.md",
+    "pyproject.toml"
+  ],
+  "excluded": [
+    "runs and generated responses",
+    "downloaded datasets and images",
+    "model weights and checkpoints",
+    "private method mappings",
+    "blinded annotations and judge journals",
+    "credentials and local environment files"
+  ],
+  "portability_change": "Local absolute Python executable defaults were replaced with the PATH-resolved 'python' command in this release copy.",
+  "scientific_code_changed": false
+}

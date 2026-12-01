@@ -4,6 +4,13 @@ Source-only snapshot of the Qwen3-4B / GSM8K OPSD and CDSG experiment package
 uploaded to the Wolffe Slurm cluster on 2026-10-21. The original release's 53
 files are preserved; this repository adds publication metadata and this overview.
 
+The repository also contains the separate
+[`test_time_safety_alignment/`](test_time_safety_alignment/) research package.
+That package implements judge-guided test-time safety subspaces and the
+associated text and vision-language evaluation tooling. Its source release is
+kept in a dedicated directory so the original Qwen3-4B OPSD/CDSG snapshot
+remains unchanged.
+
 This version studies **factual context contamination**. It does not implement
 the subsequently proposed image/video safety experiments, and it does not by
 itself demonstrate reduced harmful behavior.
